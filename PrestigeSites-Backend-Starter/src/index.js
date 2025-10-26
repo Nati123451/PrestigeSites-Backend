@@ -1,0 +1,11 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+const app = express();
+app.use(express.json());
+app.use(helmet());
+app.use(cors());
+app.use(rateLimit({ windowMs: 15*60*1000, max: 100 }));
+app.get('/api/health', (req, res) => res.json({ ok: true }));
+app.listen(8080, () => console.log('PrestigeSites Backend running on port 8080'));
